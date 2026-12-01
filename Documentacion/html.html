@@ -1,11 +1,1157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-morado-principal: #400A58;
+        --color-morado-oscuro: #250E42;
+        --color-rojo-vino: #5E060F;
+        --color-rojo-oscuro: #7A0808;
+        --color-ciruela-oscuro: #33042D;
+        --font-sans: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+    rel="stylesheet" /> 
+
     <title>Html</title>
 </head>
-<body>
-    
+<body class="bg-morado-oscuro font-sans text-white">
+<header class="sticky top-0 z-50 border-b border-line/rojo-vino bg-ciruela-oscuro backdrop-blur-md">
+    <div class="mx-auto flex h-16 w-full max-w-280 items-center justify-between px-5 sm:h-18 sm:px-8 lg:h-20 lg:px-6">
+        <img src="../IMG/Logo.jpg" alt="Logotipo" class="h-18 w-18 rounded-full object-cover">
+    <nav class="flex items-center gap-8" aria-label="Principal">
+        <a href="../Documentacion/css.html" class="text-sm font-medium text-white transition hover:text-yellow-500">Css</a>
+        <a href="../Documentacion/tailwind.html" class="text-sm font-medium text-white transition hover:text-yellow-500">Tailwind</a>
+        <a href="../Documentacion/Js.html" class="text-sm font-medium text-white transition hover:text-yellow-500">JavaScript</a> 
+        <a href="../Documentacion/html.html" class="text-sm font-medium text-white transition hover:text-yellow-500">Html</a>
+    </nav>
+    <a href="../NEXUS-DASHBOARD.html" class="hidden items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-brand sm:inline-flex hover:text-yellow-500">Inicio</a>
+    </div>
+</header>
+<main class="mx-auto max-w-7xl px-5 py-8">
+    <div class="mb-8 rounded-2xl bg-ciruela-oscuro p-6 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Referencia completa de etiquetas HTML</h1>
+          <p class="mt-2 text-sm text-white/80 max-w-3xl">Catálogo práctico de elementos HTML organizados por categoría, con su función, atributos clave, ejemplos funcionales y marca de uso en los ejercicios de Nexus Dashboard.</p>
+        </div>
+        <div class="w-full lg:w-80">
+          <label for="buscador-html" class="block text-xs font-bold uppercase tracking-wider text-yellow-500 mb-1.5">Filtrar etiquetas</label>
+          <input id="buscador-html" type="search" placeholder="Ej: input, table, dialog, Usada en los ejercicios..." class="w-full rounded-lg border border-white/20 bg-morado-oscuro px-3.5 py-2.5 text-sm text-white placeholder-white/50 outline-none focus:ring-2 focus:ring-morado-principal" />
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2 text-xs">
+        <a href="#estructura" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Estructura</a>
+        <a href="#semantica" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Secciones y semántica</a>
+        <a href="#texto" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Contenido de texto</a>
+        <a href="#listas" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Listas</a>
+        <a href="#tablas" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Tablas</a>
+        <a href="#formularios" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Formularios</a>
+        <a href="#multimedia" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Multimedia e incrustados</a>
+        <a href="#interactivos" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Interactivos</a>
+        <a href="#webcomponents" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Componentes web</a>
+        <a href="#obsoletas" class="rounded-lg bg-rojo-vino px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Obsoletas</a>
+        <a href="#globales" class="rounded-lg bg-morado-oscuro px-3 py-1.5 font-medium text-white hover:opacity-80 transition">Atributos globales</a>
+      </div>
+    </div>
+
+    <div id="sin-resultados-html" class="hidden mb-6 rounded-2xl border border-rojo-vino bg-rojo-vino/30 p-5 text-sm text-white">
+      No se encontraron etiquetas que coincidan con el filtro ingresado.
+    </div>
+
+    <section id="estructura" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">1. Estructura del documento</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;!DOCTYPE html&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Doctype</span>
+        </div>
+        <p class="text-sm text-white/85">Indica al navegador que el documento usa el estándar moderno de HTML5 y evita el modo de compatibilidad antiguo.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;!DOCTYPE html&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Siempre en la primera línea de todo archivo HTML. <strong class="text-white">Error común:</strong> Omitirlo o poner espacios o texto antes de esta declaración.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;html&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Raíz</span>
+        </div>
+        <p class="text-sm text-white/85">Envuelve todo el contenido del documento HTML y actúa como raíz del árbol DOM.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;html lang="es" dir="ltr"&gt;
+  &lt;head&gt;&lt;/head&gt;
+  &lt;body&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">lang</td><td class="py-2">Define el idioma principal del documento para lectores de pantalla y buscadores.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">dir</td><td class="py-2">Indica dirección de lectura (ltr o rtl).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En cada página HTML como contenedor de head y body. <strong class="text-white">Error común:</strong> Olvidar lang o colocar elementos visibles fuera de body.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;head&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Metadatos</span>
+        </div>
+        <p class="text-sm text-white/85">Contiene metadatos, título de pestaña, enlaces a hojas de estilo y scripts que configuran la página.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Nexus Dashboard&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Como primer hijo de html. <strong class="text-white">Error común:</strong> Poner etiquetas visibles como p o h1 dentro de head.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;body&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Contenido visible</span>
+        </div>
+        <p class="text-sm text-white/85">Representa todo el contenido visible e interactivo que se renderiza en la ventana del navegador.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;body class="bg-morado-oscuro font-sans text-white"&gt;
+  &lt;h1&gt;Panel CodeDex&lt;/h1&gt;
+&lt;/body&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Una sola vez por documento, justo después de head. <strong class="text-white">Error común:</strong> Escribir múltiples etiquetas body.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;title&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Metadatos</span>
+        </div>
+        <p class="text-sm text-white/85">Define el título que aparece en la pestaña del navegador, marcadores y resultados de búsqueda.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;title&gt;Documentación Tailwind - CodeDex&lt;/title&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Dentro de head en cada página. <strong class="text-white">Error común:</strong> Dejarlo vacío o con texto genérico repetido en todas las vistas.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;meta&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Metadatos</span>
+        </div>
+        <p class="text-sm text-white/85">Declara codificación de caracteres, escalado responsive en móviles y metadatos descriptivos o de configuración.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;meta charset="UTF-8" /&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+&lt;meta name="description" content="Guía práctica de HTML, CSS, JavaScript y Tailwind CSS" /&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo / Uso</th>
+                <th class="py-2">Detalle</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">charset="UTF-8"</td><td class="py-2">Evita caracteres corruptos como tildes o eñes.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">name="viewport"</td><td class="py-2">Adapta el ancho del layout al dispositivo móvil.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">name + content</td><td class="py-2">Define pares clave-valor de metadatos (description, robots, theme-color).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Dentro de head, colocando charset en las primeras líneas. <strong class="text-white">Error común:</strong> Omitir viewport y ver páginas encogidas en celular.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;link&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Recursos externos</span>
+        </div>
+        <p class="text-sm text-white/85">Conecta el documento actual con recursos externos como hojas de estilo CSS, fuentes o íconos.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" /&gt;
+&lt;link rel="icon" href="../IMG/Logo.jpg" /&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">rel</td><td class="py-2">Define la relación del recurso (stylesheet, icon, preconnect).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">href</td><td class="py-2">Ruta relativa o URL absoluta del archivo vinculado.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En head para cargar estilos y fuentes. <strong class="text-white">Error común:</strong> Escribir mal la ruta relativa o usar rel incorrecto.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;style&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Estilos</span>
+        </div>
+        <p class="text-sm text-white/85">Incrusta reglas CSS directamente en el documento o configura extensiones como @theme en Tailwind v4.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;style type="text/tailwindcss"&gt;
+  @theme {
+    --color-morado-principal: #400A58;
+  }
+&lt;/style&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En head para estilos locales o configuración de tema. <strong class="text-white">Error común:</strong> Olvidar type="text/tailwindcss" al usar @theme con el CDN de Tailwind v4.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;script&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Scripts</span>
+        </div>
+        <p class="text-sm text-white/85">Ejecuta o carga código JavaScript en el navegador, ya sea en línea o desde un archivo externo.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;script src="../JavaScript/app.js" defer&gt;&lt;/script&gt;
+&lt;script&gt;
+  console.log("Página lista");
+&lt;/script&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">src</td><td class="py-2">Ruta del archivo JavaScript externo.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">defer</td><td class="py-2">Descarga en paralelo y ejecuta tras parsear el HTML en orden.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">type="module"</td><td class="py-2">Habilita import/export de módulos ES y difiere la ejecución.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Al final de body o en head con defer/type="module". <strong class="text-white">Error común:</strong> Consultar el DOM antes de que existan los elementos.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;base&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Metadatos</span>
+        </div>
+        <p class="text-sm text-white/85">Establece la URL base y el target predeterminado para todas las rutas relativas del documento.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;base href="https://ejemplo.com/app/" target="_blank" /&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Solo cuando todas las rutas relativas deban resolverse desde un prefijo común. <strong class="text-white">Error común:</strong> Usarlo en proyectos locales sin prever que altera también enlaces e imágenes relativas.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;noscript&gt; · Estructura del documento</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Fallback</span>
+        </div>
+        <p class="text-sm text-white/85">Muestra un mensaje alternativo únicamente cuando JavaScript está deshabilitado o no soportado en el navegador.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;noscript&gt;
+  &lt;p&gt;Activa JavaScript para utilizar las funciones interactivas de CodeDex.&lt;/p&gt;
+&lt;/noscript&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En aplicaciones dependientes de JS para avisar al usuario. <strong class="text-white">Error común:</strong> Esperar que se muestre cuando JS falla por un error de sintaxis (solo actúa si JS está desactivado).</p>
+      </article>
+    </section>
+
+    <section id="semantica" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">2. Secciones y semántica</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;header&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">Representa la cabecera introductoria de la página o de una sección, usualmente con logo, título o navegación.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;header class="border-b border-rojo-vino bg-ciruela-oscuro p-4"&gt;
+  &lt;h1 class="text-xl font-bold"&gt;Nexus Dashboard&lt;/h1&gt;
+&lt;/header&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En encabezados superiores de página o secciones. <strong class="text-white">Error común:</strong> Colocar un header dentro de otro header o de un footer.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;nav&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">Agrupa bloques principales de enlaces de navegación dentro del sitio o de una sección extensa.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;nav aria-label="Secciones de documentación" class="flex gap-4"&gt;
+  &lt;a href="html.html"&gt;HTML&lt;/a&gt;
+  &lt;a href="css.html"&gt;CSS&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En menús principales, barras laterales o paginación relevante. <strong class="text-white">Error común:</strong> Envolver cada enlace aislado o cada lista de enlaces del pie de página sin criterio.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;main&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">Contiene el contenido dominante y único del documento, excluyendo cabeceras, pies y barras repetitivas.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;main class="mx-auto max-w-7xl px-5 py-8"&gt;
+  &lt;section&gt;Contenido principal&lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Una sola vez visible por documento. <strong class="text-white">Error común:</strong> Poner más de un main visible o anidar main dentro de article/aside/header/footer.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;section&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">Agrupa contenido temático relacionado, habitualmente acompañado de un encabezado.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;section aria-labelledby="titulo-ejercicios"&gt;
+  &lt;h2 id="titulo-ejercicios"&gt;Ejercicios de eventos&lt;/h2&gt;
+  &lt;p&gt;Practica manipulación del DOM.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para dividir bloques temáticos con sentido propio. <strong class="text-white">Error común:</strong> Usarlo como simple contenedor de estilos en lugar de div.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;article&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Semántica</span>
+        </div>
+        <p class="text-sm text-white/85">Representa una composición autocontenida que podría distribuirse o reutilizarse de forma independiente.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;article class="rounded-2xl bg-ciruela-oscuro p-6"&gt;
+  &lt;h3&gt;Ejercicio 1: Saludo&lt;/h3&gt;
+  &lt;p&gt;Lee el nombre y muestra un saludo.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En tarjetas de ejercicios, entradas de blog, comentarios o noticias. <strong class="text-white">Error común:</strong> Usarlo para agrupar elementos que no tienen sentido por separado.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;aside&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Semántica</span>
+        </div>
+        <p class="text-sm text-white/85">Contiene información complementaria o lateral relacionada indirectamente con el contenido principal.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;aside class="rounded-xl bg-ciruela-oscuro p-4"&gt;
+  &lt;h3&gt;Consejo rápido&lt;/h3&gt;
+  &lt;p&gt;Usa textContent para insertar texto plano.&lt;/p&gt;
+&lt;/aside&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para notas laterales, índices secundarios o datos complementarios. <strong class="text-white">Error común:</strong> Colocar ahí el contenido principal de la vista.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;footer&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Semántica</span>
+        </div>
+        <p class="text-sm text-white/85">Define el pie de página del documento o de una sección, con autoría, enlaces legales o información de cierre.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;footer class="border-t border-rojo-vino p-4 text-xs text-white/75"&gt;
+  Proyecto CodeDex · Nexus Dashboard
+&lt;/footer&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Al cierre de la página o de un artículo/sección. <strong class="text-white">Error común:</strong> Usar un div genérico cuando representa el cierre de un bloque o documento.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;h1&gt; a &lt;h6&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">Definen seis niveles de encabezados jerárquicos, siendo h1 el título principal y h2 a h6 subniveles ordenados.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;h1 class="text-3xl font-extrabold"&gt;Título principal&lt;/h1&gt;
+&lt;h2 class="text-xl font-bold"&gt;Sección&lt;/h2&gt;
+&lt;h3 class="text-lg font-semibold"&gt;Subsección&lt;/h3&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para estructurar la jerarquía de títulos de la página. <strong class="text-white">Error común:</strong> Saltar niveles (por ejemplo pasar de h2 a h4) o elegir el nivel solo por el tamaño de fuente en vez de usar clases de tamaño.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;hgroup&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Encabezados</span>
+        </div>
+        <p class="text-sm text-white/85">Agrupa un encabezado principal (h1-h6) junto con subtítulos o párrafos introductorios asociados directamente a él.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;hgroup&gt;
+  &lt;h2&gt;JavaScript moderno&lt;/h2&gt;
+  &lt;p&gt;DOM, eventos y consumo de APIs&lt;/p&gt;
+&lt;/hgroup&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Cuando un título lleva un subtítulo o lema explicativo inmediato. <strong class="text-white">Error común:</strong> Meter contenido ajeno al encabezado dentro de hgroup.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;address&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Contacto</span>
+        </div>
+        <p class="text-sm text-white/85">Indica información de contacto de la persona, equipo u organización dueña del artículo o del documento.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;address&gt;
+  Soporte CodeDex: &lt;a href="mailto:soporte@codedex.local"&gt;soporte@codedex.local&lt;/a&gt;
+&lt;/address&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para datos de contacto del autor o responsable del contenido. <strong class="text-white">Error común:</strong> Usarlo para cualquier dirección postal aleatoria ajena al autor del documento.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;search&gt; · Secciones y semántica</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Búsqueda</span>
+        </div>
+        <p class="text-sm text-white/85">Define un contenedor semántico para controles de búsqueda o filtrado dentro de la página o sección.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;search&gt;
+  &lt;label for="buscar-tema"&gt;Buscar tema&lt;/label&gt;
+  &lt;input id="buscar-tema" type="search" /&gt;
+&lt;/search&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para envolver formularios o campos de búsqueda y filtrado. <strong class="text-white">Error común:</strong> Colocar allí resultados de búsqueda en lugar del área de consulta.</p>
+      </article>
+    </section>
+
+    <section id="texto" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">3. Contenido de texto</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;p&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Bloque</span>
+        </div>
+        <p class="text-sm text-white/85">Representa un párrafo de texto con márgenes por defecto y salto de línea respecto a bloques adyacentes.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;p class="text-sm text-white/85"&gt;Escribe código limpio y comprobable en cada ejercicio.&lt;/p&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para párrafos de texto corrido. <strong class="text-white">Error común:</strong> Anidar elementos de bloque como div, table o form dentro de p.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;div&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Contenedor</span>
+        </div>
+        <p class="text-sm text-white/85">Contenedor genérico en bloque sin significado semántico propio, útil para maquetación o agrupación visual.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;div class="flex items-center justify-between gap-4"&gt;
+  &lt;span&gt;Izquierda&lt;/span&gt;
+  &lt;span&gt;Derecha&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Cuando no existe una etiqueta semántica específica (header, nav, section, article, button). <strong class="text-white">Error común:</strong> Usar div para botones clicables en vez de button.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;span&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">En línea</span>
+        </div>
+        <p class="text-sm text-white/85">Contenedor genérico en línea para aplicar clases, estilos o referencias a un fragmento de texto.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;p&gt;Total gastado: &lt;span id="total-gastado" class="font-bold text-yellow-500"&gt;$0&lt;/span&gt;&lt;/p&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para fragmentos en línea dentro de un párrafo o etiqueta. <strong class="text-white">Error común:</strong> Asignarle width o margin-top en CSS sin cambiar su display.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;a&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Enlaces</span>
+        </div>
+        <p class="text-sm text-white/85">Crea un hipervínculo hacia otra página, sección interna mediante ancla (#id), correo o descarga.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;a href="../NEXUS-DASHBOARD.html" class="underline"&gt;Ir al inicio&lt;/a&gt;
+&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer"&gt;MDN Web Docs&lt;/a&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">href</td><td class="py-2">URL o destino del enlace.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">target</td><td class="py-2">Dónde abrir el enlace (_self, _blank, _parent, _top).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">rel</td><td class="py-2">Relación de seguridad y vínculo (noopener, noreferrer, nofollow).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para navegar entre rutas o secciones. <strong class="text-white">Error común:</strong> Usar target="_blank" sin rel="noopener noreferrer" o usar a href="#" para acciones que son botones.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;br&gt;, &lt;hr&gt; y &lt;wbr&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Saltos y separadores</span>
+        </div>
+        <p class="text-sm text-white/85">br inserta un salto de línea, hr marca un cambio temático horizontal y wbr sugiere un punto opcional de quiebre de palabra.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;p&gt;Línea uno&lt;br /&gt;Línea dos&lt;/p&gt;
+&lt;hr class="my-4 border-white/20" /&gt;
+&lt;p&gt;ruta/muy/larga/&lt;wbr /&gt;subcarpeta/&lt;wbr /&gt;archivo.html&lt;/p&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> br en direcciones o versos; hr entre bloques temáticos; wbr en rutas o identificadores largos. <strong class="text-white">Error común:</strong> Usar múltiples br para crear separación vertical en vez de márgenes o gap.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;pre&gt;, &lt;code&gt;, &lt;kbd&gt;, &lt;samp&gt; y &lt;var&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Código y terminales</span>
+        </div>
+        <p class="text-sm text-white/85">Representan texto preformateado, código fuente, teclas/atajos de teclado, salida de programa y variables matemáticas o de código.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4"&gt;&lt;code&gt;const total = 10;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Presiona &lt;kbd&gt;Enter&lt;/kbd&gt; y verás &lt;samp&gt;Nueva tarea&lt;/samp&gt; donde &lt;var&gt;x&lt;/var&gt; es el valor.&lt;/p&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En documentación técnica, tutoriales y guías de consola. <strong class="text-white">Error común:</strong> Dejar símbolos &lt; o &gt; sin escapar como &amp;lt; y &amp;gt; dentro del HTML.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;blockquote&gt;, &lt;q&gt; y &lt;cite&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Citas</span>
+        </div>
+        <p class="text-sm text-white/85">blockquote cita un bloque extenso, q cita una frase en línea y cite indica el título de una obra o fuente citada.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;blockquote cite="https://ejemplo.com"&gt;
+  &lt;p&gt;La claridad del código reduce errores de mantenimiento.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Como dice el manual: &lt;q&gt;Valida siempre los datos&lt;/q&gt; en &lt;cite&gt;Guía CodeDex&lt;/cite&gt;.&lt;/p&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Al citar textos externos o referencias bibliográficas/técnicas. <strong class="text-white">Error común:</strong> Usar blockquote solo para aplicar sangría visual.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;abbr&gt;, &lt;dfn&gt;, &lt;time&gt; y &lt;data&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Datos y abreviaturas</span>
+        </div>
+        <p class="text-sm text-white/85">abbr marca abreviaturas o siglas, dfn señala el término definido, time representa fechas/horas legibles por máquina y data asocia un valor legible por máquina.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;p&gt;&lt;abbr title="Document Object Model"&gt;DOM&lt;/abbr&gt; es el árbol de nodos en memoria.&lt;/p&gt;
+&lt;p&gt;Un &lt;dfn&gt;evento&lt;/dfn&gt; es una señal disparada por el usuario o el navegador.&lt;/p&gt;
+&lt;p&gt;Actualizado el &lt;time datetime="2026-12-01"&gt;1 de diciembre de 2026&lt;/time&gt; · Código &lt;data value="101"&gt;Ej-01&lt;/data&gt;&lt;/p&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para siglas, definiciones formales, fechas y valores asociados a un código. <strong class="text-white">Error común:</strong> Omitir datetime en time cuando se usa un formato humano ambiguo.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;strong&gt;, &lt;em&gt;, &lt;b&gt;, &lt;i&gt;, &lt;u&gt;, &lt;s&gt; y &lt;mark&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">strong indica importancia fuerte, em énfasis acentuado, b atención sin importancia extra, i voz o término distinto, u anotación subrayada, s texto tachado y mark texto resaltado.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;p&gt;
+  &lt;strong&gt;Importante:&lt;/strong&gt; &lt;em&gt;no&lt;/em&gt; olvides &lt;mark&gt;validar&lt;/mark&gt; el campo.
+  &lt;b&gt;Nota:&lt;/b&gt; &lt;i&gt;async/await&lt;/i&gt; · &lt;u&gt;Revisado&lt;/u&gt; · &lt;s&gt;Precio anterior&lt;/s&gt;
+&lt;/p&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> strong y em para jerarquía semántica; mark para coincidencias o resaltado; b/i/u/s para casos tipográficos concretos. <strong class="text-white">Error común:</strong> Usar b o i cuando el texto requiere énfasis o importancia semántica real.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;small&gt;, &lt;sub&gt;, &lt;sup&gt;, &lt;del&gt; e &lt;ins&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">small indica letra pequeña o aclaraciones, sub muestra subíndice, sup superíndice, del texto eliminado e ins texto insertado en una edición.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;p&gt;IMC = peso / estatura&lt;sup&gt;2&lt;/sup&gt; y H&lt;sub&gt;2&lt;/sub&gt;O.&lt;/p&gt;
+&lt;p&gt;&lt;del&gt;Versión 1&lt;/del&gt; &lt;ins cite="2026-12-01"&gt;Versión 2&lt;/ins&gt; · &lt;small&gt;Valores de ejemplo&lt;/small&gt;&lt;/p&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En fórmulas, notas legales/aclaratorias y control de cambios de texto. <strong class="text-white">Error común:</strong> Usar sup o sub para ajustar alineación vertical de íconos o botones.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;bdi&gt;, &lt;bdo&gt;, &lt;ruby&gt;, &lt;rt&gt; y &lt;rp&gt; · Contenido de texto</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Bidireccionalidad y anotaciones</span>
+        </div>
+        <p class="text-sm text-white/85">bdi aísla texto bidireccional, bdo fuerza dirección de texto, y ruby/rt/rp muestran anotaciones fonéticas o de pronunciación sobre un texto.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;p&gt;Usuario: &lt;bdi&gt;مستخدم&lt;/bdi&gt; · &lt;bdo dir="rtl"&gt;ABC&lt;/bdo&gt;&lt;/p&gt;
+&lt;ruby&gt;漢字&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;kanji&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Al interpolar nombres o datos externos de dirección variable, o anotaciones ruby. <strong class="text-white">Error común:</strong> Omitir rp o rt dentro de ruby.</p>
+      </article>
+    </section>
+
+    <section id="listas" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">4. Listas</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;ul&gt;, &lt;ol&gt; y &lt;li&gt; · Listas</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">ul crea una lista sin orden, ol crea una lista ordenada o secuencial y li define cada elemento de la lista.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;ul class="list-disc pl-5"&gt;
+  &lt;li&gt;Pan integral&lt;/li&gt;
+  &lt;li&gt;Fruta&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol start="3" type="1" reversed&gt;
+  &lt;li&gt;Paso tres&lt;/li&gt;
+  &lt;li&gt;Paso dos&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo (en ol)</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">start</td><td class="py-2">Número inicial desde el cual comienza la numeración.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">type</td><td class="py-2">Estilo del marcador (1, a, A, i, I).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">reversed</td><td class="py-2">Invierte el orden numérico descendente de los ítems.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En colecciones de ítems, pasos ordenados o listas de compras/tareas. <strong class="text-white">Error común:</strong> Colocar texto o divs sueltos como hijos directos de ul/ol en vez de envolverlos en li.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;dl&gt;, &lt;dt&gt; y &lt;dd&gt; · Listas</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Lista de descripción</span>
+        </div>
+        <p class="text-sm text-white/85">Agrupa pares de términos (dt) y sus descripciones o valores asociados (dd), como glosarios o fichas técnicas.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;dl&gt;
+  &lt;dt class="font-bold"&gt;Método HTTP GET&lt;/dt&gt;
+  &lt;dd class="text-white/80"&gt;Solicita datos de un recurso sin modificarlo.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para términos y definiciones, metadatos o pares clave-valor descriptivos. <strong class="text-white">Error común:</strong> Usarlo para listas simples de un solo dato por ítem.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;menu&gt; · Listas</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Lista de comandos</span>
+        </div>
+        <p class="text-sm text-white/85">Representa una lista semántica de comandos o acciones interactivas, típicamente botones (li &gt; button).</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;menu class="flex gap-2"&gt;
+  &lt;li&gt;&lt;button type="button"&gt;Todas&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;button type="button"&gt;Pendientes&lt;/button&gt;&lt;/li&gt;
+&lt;/menu&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para barras de acciones o filtros compuestos por botones en lista. <strong class="text-white">Error común:</strong> Usarlo para menús de navegación con enlaces en vez de nav.</p>
+      </article>
+    </section>
+
+    <section id="tablas" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">5. Tablas</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;table&gt;, &lt;caption&gt;, &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;, &lt;tr&gt;, &lt;th&gt;, &lt;td&gt;, &lt;colgroup&gt; y &lt;col&gt; · Tablas</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">Estructuran datos tabulares en filas y columnas con encabezado, cuerpo, pie, título y agrupación de columnas.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;table class="w-full border-collapse text-left text-sm"&gt;
+  &lt;caption class="mb-2 text-xs text-white/75"&gt;Tabla del 5&lt;/caption&gt;
+  &lt;colgroup&gt;
+    &lt;col class="w-1/2" /&gt;
+    &lt;col class="w-1/2" /&gt;
+  &lt;/colgroup&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Operación&lt;/th&gt;
+      &lt;th scope="col"&gt;Resultado&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;5 × 1&lt;/td&gt;
+      &lt;td&gt;5&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td colspan="2"&gt;Total de filas: 10&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Elemento / Atributo</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">th[scope]</td><td class="py-2">Define celda de encabezado; scope indica col, row, colgroup o rowgroup.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">td[colspan] / td[rowspan]</td><td class="py-2">Expande una celda a lo largo de varias columnas o filas.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">thead / tbody / tfoot</td><td class="py-2">Separan encabezados, cuerpo de datos y filas de resumen/totales.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Exclusivamente para datos tabulares reales (como la tabla de multiplicar del ejercicio 12). <strong class="text-white">Error común:</strong> Usar tablas para diseñar layouts de página en vez de CSS Grid o Flexbox.</p>
+      </article>
+    </section>
+
+    <section id="formularios" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">6. Formularios</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;form&gt; y &lt;label&gt; · Formularios</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">form agrupa campos enviables y gestiona el evento submit; label asocia un texto descriptivo a un control mediante for e id.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;form id="registro-form" action="/registro" method="post"&gt;
+  &lt;label for="correo-input" class="block text-sm font-medium"&gt;Correo electrónico&lt;/label&gt;
+  &lt;input id="correo-input" name="correo" type="email" required class="rounded-lg bg-morado-oscuro p-2" /&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">action (form)</td><td class="py-2">URL destino a la que se envían los datos al enviarse el formulario.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">method (form)</td><td class="py-2">Método HTTP de envío (get o post).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">for (label)</td><td class="py-2">Coincide con el id del input/select/textarea para enfocarlo al hacer clic.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En cualquier conjunto de entradas de usuario. <strong class="text-white">Error común:</strong> Olvidar event.preventDefault() en submit cuando se valida o procesa con JavaScript en la misma página.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;input&gt; · Formularios</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">Control de entrada interactivo cuyo comportamiento, teclado en pantalla y validación cambian según su atributo type y atributos de restricción.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;input id="peso" name="peso" type="number" min="1" max="400" step="0.1" placeholder="Ej: 70" required /&gt;
+&lt;input id="clave" name="clave" type="password" minlength="6" maxlength="32" autocomplete="new-password" /&gt;
+&lt;input id="aceptar" name="aceptar" type="checkbox" /&gt;
+&lt;input id="color-fav" name="color" type="color" value="#400A58" /&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Tipo (type)</th>
+                <th class="py-2">Comportamiento</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">text / password / email</td><td class="py-2">Texto de una línea, contraseña oculta y correo electrónico.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">number / url / tel / search</td><td class="py-2">Numérico, URL, teléfono y búsqueda con acción de limpiar en muchos navegadores.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">date / time / datetime-local</td><td class="py-2">Selector de fecha, hora o fecha y hora local.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">month / week / color / range</td><td class="py-2">Mes, semana, selector de color y deslizador numérico.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">file / checkbox / radio / hidden</td><td class="py-2">Subida de archivos, casilla múltiple, opción única por name y campo oculto.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">submit / reset / button / image</td><td class="py-2">Botones de envío, reinicio, acción genérica o envío con imagen.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">name / id</td><td class="py-2">Nombre del campo al enviarse el formulario; id para enlazar label y seleccionar en DOM.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">placeholder / value</td><td class="py-2">Texto de ayuda temporal cuando está vacío; value define el valor actual o inicial.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">required / disabled / readonly</td><td class="py-2">Obligatorio al enviar; deshabilitado (no se envía ni enfoca); solo lectura (enfocable, no editable).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">min / max / step</td><td class="py-2">Límites inferior, superior y salto incremental en números, fechas o rangos.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">minlength / maxlength / pattern</td><td class="py-2">Longitud mínima/máxima en caracteres y expresión regular de validación.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">autofocus / autocomplete</td><td class="py-2">Enfoca al cargar la página; controla autocompletado del navegador.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para capturar datos puntuales del usuario. <strong class="text-white">Error común:</strong> Usar placeholder como reemplazo de label o olvidar que input.value siempre devuelve un string.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;textarea&gt;, &lt;select&gt;, &lt;option&gt; y &lt;optgroup&gt; · Formularios</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">textarea permite texto multilínea; select despliega una lista de option que pueden agruparse con optgroup.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;textarea id="ej3-texto" rows="3" placeholder="Escribe aquí..."&gt;&lt;/textarea&gt;
+&lt;select id="ej4-color"&gt;
+  &lt;optgroup label="Temas"&gt;
+    &lt;option value="#250E42"&gt;Morado oscuro&lt;/option&gt;
+    &lt;option value="#33042D"&gt;Ciruela oscuro&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para notas/comentarios largos o selección desde opciones predefinidas. <strong class="text-white">Error común:</strong> Poner el valor inicial de textarea dentro de un atributo value en vez de entre las etiquetas de apertura y cierre.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;button&gt;, &lt;fieldset&gt; y &lt;legend&gt; · Formularios</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">button ejecuta acciones o envía formularios (type="button" | "submit" | "reset"); fieldset agrupa controles relacionados y legend les da título.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;fieldset class="rounded-xl border border-white/20 p-4"&gt;
+  &lt;legend class="px-2 text-sm font-bold"&gt;Prioridad&lt;/legend&gt;
+  &lt;button type="button" id="btn-alta"&gt;Alta&lt;/button&gt;
+  &lt;button type="submit"&gt;Guardar&lt;/button&gt;
+&lt;/fieldset&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Siempre para botones interactivos y grupos lógicos de campos. <strong class="text-white">Error común:</strong> Omitir type="button" en un botón dentro de un form y provocar un envío accidental.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;datalist&gt;, &lt;output&gt;, &lt;progress&gt; y &lt;meter&gt; · Formularios</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Controles de apoyo</span>
+        </div>
+        <p class="text-sm text-white/85">datalist sugiere opciones a un input vía list; output muestra un resultado calculado; progress indica avance de tarea; meter representa un valor dentro de un rango conocido.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;input list="lenguajes" type="text" /&gt;
+&lt;datalist id="lenguajes"&gt;
+  &lt;option value="HTML"&gt;&lt;/option&gt;
+  &lt;option value="CSS"&gt;&lt;/option&gt;
+  &lt;option value="JavaScript"&gt;&lt;/option&gt;
+&lt;/datalist&gt;
+&lt;output&gt;15 / 15 ejercicios&lt;/output&gt;
+&lt;progress value="15" max="15"&gt;100%&lt;/progress&gt;
+&lt;meter min="0" max="100" low="30" high="80" optimum="90" value="75"&gt;75%&lt;/meter&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para sugerencias combinadas con texto libre, salidas de cálculo, barras de progreso o indicadores escalares. <strong class="text-white">Error común:</strong> Usar progress para medir uso de disco o batería en vez de meter.</p>
+      </article>
+    </section>
+
+    <section id="multimedia" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">7. Multimedia e incrustados</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;img&gt;, &lt;picture&gt;, &lt;source&gt;, &lt;figure&gt; y &lt;figcaption&gt; · Multimedia e incrustados</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Usada en los ejercicios</span>
+        </div>
+        <p class="text-sm text-white/85">img inserta imágenes; picture y source eligen formatos o tamaños según el dispositivo; figure agrupa ilustración/imagen y figcaption añade su pie.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;figure&gt;
+  &lt;picture&gt;
+    &lt;source srcset="../IMG/Logo.jpg" media="(min-width: 768px)" /&gt;
+    &lt;img src="../IMG/Logo.jpg" alt="Logo CodeDex" width="120" height="120" loading="lazy" class="rounded-full object-cover" /&gt;
+  &lt;/picture&gt;
+  &lt;figcaption&gt;Identidad visual de CodeDex&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo (en img)</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">src / alt</td><td class="py-2">Ruta de la imagen y texto alternativo descriptivo (o vacío si es puramente decorativa).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">width / height</td><td class="py-2">Reserva proporción y reduce saltos de diseño al cargar.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">loading</td><td class="py-2">Controla carga diferida (lazy) o inmediata (eager).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para mostrar fotografías, ilustraciones o gráficos rasterizados. <strong class="text-white">Error común:</strong> Omitir alt o estirar una imagen con relaciones de aspecto distintas sin object-fit: cover.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;audio&gt;, &lt;video&gt; y &lt;track&gt; · Multimedia e incrustados</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Audio y video</span>
+        </div>
+        <p class="text-sm text-white/85">Reproducen audio y video nativamente con controles, múltiples fuentes y subtítulos o capítulos mediante track.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;video controls width="480"&gt;
+  &lt;source src="demo.mp4" type="video/mp4" /&gt;
+  &lt;track kind="subtitles" src="subtitulos-es.vtt" srclang="es" label="Español" default /&gt;
+&lt;/video&gt;
+&lt;audio controls src="efecto.mp3"&gt;&lt;/audio&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para reproducir clips de audio o video propios. <strong class="text-white">Error común:</strong> Forzar autoplay con sonido sin interacción previa del usuario, que el navegador suele bloquear.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;iframe&gt;, &lt;embed&gt; y &lt;object&gt; · Multimedia e incrustados</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Incrustados</span>
+        </div>
+        <p class="text-sm text-white/85">iframe incrusta otro documento HTML en un contexto aislado; embed y object integran recursos externos o documentos binarios.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;iframe src="ejemplo-embebido.html" title="Vista previa" class="w-full h-64 rounded-lg"&gt;&lt;/iframe&gt;
+&lt;object data="diagrama.pdf" type="application/pdf" width="400" height="300"&gt;&lt;/object&gt;
+&lt;embed src="animacion.svg" type="image/svg+xml" width="200" height="120" /&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para incrustar widgets externos, mapas o documentos compatibles. <strong class="text-white">Error común:</strong> Omitir title en iframe, lo que dificulta identificar el marco en tecnologías de asistencia.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;canvas&gt; y &lt;svg&gt; · Multimedia e incrustados</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Gráficos</span>
+        </div>
+        <p class="text-sm text-white/85">canvas provee un lienzo de mapa de bits controlado por JavaScript; svg define gráficos vectoriales escalables mediante nodos XML.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;canvas id="lienzo" width="300" height="150" class="rounded-lg bg-morado-oscuro"&gt;&lt;/canvas&gt;
+&lt;svg viewBox="0 0 24 24" class="h-6 w-6 text-yellow-500" fill="none" stroke="currentColor"&gt;
+  &lt;circle cx="12" cy="12" r="9" stroke-width="2" /&gt;
+&lt;/svg&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> canvas para gráficos dinámicos o juegos 2D/3D; svg para íconos nítidos e ilustraciones vectoriales. <strong class="text-white">Error común:</strong> Dibujar íconos simples de interfaz en canvas en vez de SVG.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;map&gt; y &lt;area&gt; · Multimedia e incrustados</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Mapa de imagen</span>
+        </div>
+        <p class="text-sm text-white/85">Definen zonas interactivas clicables sobre una imagen vinculada mediante usemap.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;img src="../IMG/Logo.jpg" usemap="#mapa-logo" alt="Logo interactivo" width="120" height="120" /&gt;
+&lt;map name="mapa-logo"&gt;
+  &lt;area shape="circle" coords="60,60,55" href="../NEXUS-DASHBOARD.html" alt="Ir a inicio" /&gt;
+&lt;/map&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> En diagramas o imágenes con regiones clicables fijas. <strong class="text-white">Error común:</strong> Que el name de map no coincida con el #nombre en usemap.</p>
+      </article>
+    </section>
+
+    <section id="interactivos" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">8. Interactivos</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;details&gt; y &lt;summary&gt; · Interactivos</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Acordeón nativo</span>
+        </div>
+        <p class="text-sm text-white/85">Crea un bloque desplegable nativo sin necesidad de JavaScript; summary actúa como título clicable para expandir o contraer el contenido.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;details class="rounded-xl bg-morado-oscuro p-4"&gt;
+  &lt;summary class="cursor-pointer font-bold"&gt;Ver pista del ejercicio&lt;/summary&gt;
+  &lt;p class="mt-2 text-sm text-white/80"&gt;Usa trim() para detectar cadenas vacías.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para preguntas frecuentes, pistas o detalles ocultables ligeros. <strong class="text-white">Error común:</strong> Colocar más de un summary dentro del mismo details.</p>
+      </article>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;dialog&gt; · Interactivos</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Ventana modal</span>
+        </div>
+        <p class="text-sm text-white/85">Representa un cuadro de diálogo o modal nativo que puede abrirse con showModal() o show() y cerrarse con close().</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;dialog id="modal-aviso" class="rounded-2xl bg-ciruela-oscuro p-6 text-white"&gt;
+  &lt;p&gt;Acción confirmada.&lt;/p&gt;
+  &lt;form method="dialog"&gt;
+    &lt;button type="submit"&gt;Cerrar&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para confirmaciones, formularios modales o avisos emergentes. <strong class="text-white">Error común:</strong> Intentar abrir un modal bloqueante con backdrop usando solo una clase CSS en vez de showModal().</p>
+      </article>
+    </section>
+
+    <section id="webcomponents" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">9. Componentes web</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">&lt;template&gt; y &lt;slot&gt; · Componentes web</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Plantillas y slots</span>
+        </div>
+        <p class="text-sm text-white/85">template almacena fragmentos HTML inertes para clonar desde JavaScript; slot define puntos de inserción de contenido en componentes con Shadow DOM.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;template id="tpl-item"&gt;
+  &lt;li class="item-lista"&gt;&lt;/li&gt;
+&lt;/template&gt;
+&lt;slot name="encabezado"&gt;Título por defecto&lt;/slot&gt;</code></pre>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para clonar estructuras repetitivas desde JS o proyectar contenido en Web Components. <strong class="text-white">Error común:</strong> Esperar que el contenido dentro de template sea visible o interactivo antes de clonarlo al DOM.</p>
+      </article>
+    </section>
+
+    <section id="obsoletas" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">10. Etiquetas obsoletas que no se deben usar</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">Elementos obsoletos y su reemplazo moderno</h3>
+          <span class="rounded-full bg-rojo-oscuro px-3 py-1 text-xs font-medium text-white">No usar</span>
+        </div>
+        <p class="text-sm text-white/85">Estas etiquetas pertenecen a versiones antiguas de HTML y están obsoletas; los estilos, animaciones y alineaciones deben resolverse con CSS o etiquetas actuales.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Etiqueta obsoleta</th>
+                <th class="py-2 pr-4">Qué hacía antes</th>
+                <th class="py-2">Reemplazo recomendado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">&lt;font&gt;</td><td class="py-2 pr-4">Cambiaba fuente, tamaño y color de texto.</td><td class="py-2">Clases CSS / Tailwind (text-*, font-*, color).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">&lt;center&gt;</td><td class="py-2 pr-4">Centraba contenido horizontalmente.</td><td class="py-2">mx-auto, text-center o flex/grid centrado.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">&lt;marquee&gt;</td><td class="py-2 pr-4">Desplazaba texto o imágenes en movimiento.</td><td class="py-2">Animaciones o transiciones CSS (@keyframes).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">&lt;big&gt;</td><td class="py-2 pr-4">Aumentaba el tamaño de fuente un nivel.</td><td class="py-2">Clases de tamaño de texto (text-lg, text-xl).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">&lt;strike&gt;</td><td class="py-2 pr-4">Tachaba texto.</td><td class="py-2">&lt;s&gt; o &lt;del&gt;, o line-through en CSS.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">&lt;frame&gt;, &lt;frameset&gt;, &lt;blink&gt;</td><td class="py-2 pr-4">Marcos divididos y parpadeo de texto.</td><td class="py-2">Layout moderno con CSS / &lt;iframe&gt; / CSS.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Nunca en código nuevo. <strong class="text-white">Error común:</strong> Copiar fragmentos antiguos con font o center en proyectos modernos.</p>
+      </article>
+    </section>
+
+    <section id="globales" class="mb-10 space-y-6">
+      <h2 class="text-xl font-bold text-yellow-500 border-b border-rojo-vino pb-2">11. Atributos globales</h2>
+
+      <article class="doc-item rounded-2xl bg-ciruela-oscuro p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">Atributos disponibles en cualquier elemento HTML</h3>
+          <span class="rounded-full bg-morado-principal px-3 py-1 text-xs font-medium text-white">Globales</span>
+        </div>
+        <p class="text-sm text-white/85">Pueden aplicarse a la mayoría de elementos HTML para identificación, estilos, accesibilidad, visibilidad o datos personalizados.</p>
+        <div class="relative">
+          <button type="button" data-copy class="copy-btn rounded-lg bg-morado-principal px-3 py-1 text-xs font-medium text-white hover:opacity-80 transition mb-2">Copiar</button>
+          <pre class="overflow-x-auto rounded-lg bg-morado-oscuro p-4 text-xs text-white"><code>&lt;button id="btn-verde" class="px-3 py-1" data-color="verde" tabindex="0" aria-label="Encender luz verde"&gt;
+  Verde
+&lt;/button&gt;
+&lt;p hidden&gt;Oculto hasta que se quite el atributo hidden.&lt;/p&gt;</code></pre>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/20 text-yellow-500">
+                <th class="py-2 pr-4">Atributo</th>
+                <th class="py-2">Función</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-white/85">
+              <tr><td class="py-2 pr-4 font-mono">id</td><td class="py-2">Identificador único en el documento para DOM, CSS o anclas #id.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">class</td><td class="py-2">Lista separada por espacios de nombres de clase para estilos o selección.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">style</td><td class="py-2">Estilos CSS en línea aplicados directamente al elemento.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">title</td><td class="py-2">Texto informativo adicional (suele mostrarse como tooltip nativo).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">lang</td><td class="py-2">Idioma específico del fragmento o elemento.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">hidden</td><td class="py-2">Indica que el elemento no es relevante o está oculto en la vista.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">data-*</td><td class="py-2">Atributos personalizados accesibles en JS mediante element.dataset.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">tabindex</td><td class="py-2">Controla si un elemento recibe foco con teclado (0, -1 o positivo).</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">aria-*</td><td class="py-2">Atributos de accesibilidad (aria-label, aria-hidden, aria-expanded, etc.).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/75"><strong class="text-white">Cuándo usarlo:</strong> Para conectar JS con el DOM (id, data-*), aplicar utilidades/estilos (class) y mejorar accesibilidad (aria-*, tabindex). <strong class="text-white">Error común:</strong> Duplicar el mismo id en dos elementos distintos de la misma página.</p>
+      </article>
+    </section>
+  </main>
 </body>
 </html>

@@ -1,11 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-morado-principal: #400A58;
+        --color-morado-oscuro: #250E42;
+        --color-rojo-vino: #5E060F;
+        --color-rojo-oscuro: #7A0808;
+        --color-ciruela-oscuro: #33042D;
+        --font-sans: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+    rel="stylesheet" /> 
+
     <title>JavaScript</title>
 </head>
-<body>
+<body class="bg-morado-oscuro font-sans text-white">
+<header class="sticky top-0 z-50 border-b border-line/rojo-vino bg-ciruela-oscuro backdrop-blur-md">
+    <div class="mx-auto flex h-16 w-full max-w-280 items-center justify-between px-5 sm:h-18 sm:px-8 lg:h-20 lg:px-6">
+        <img src="../IMG/Logo.jpg" alt="Logotipo" class="h-18 w-18 rounded-full object-cover">
+    <nav class="flex items-center gap-8" aria-label="Principal">
+        <a href="../Documentacion/css.html" class="text-sm font-medium text-white transition hover:text-yellow-500">Css</a>
+        <a href="../Documentacion/tailwind.html" class="text-sm font-medium text-white transition hover:text-yellow-500">Tailwind</a>
+        <a href="../Documentacion/Js.html" class="text-sm font-medium text-white transition hover:text-yellow-500">JavaScript</a> 
+        <a href="../Documentacion/html.html" class="text-sm font-medium text-white transition hover:text-yellow-500">Html</a>
+    </nav>
+    <a href="../NEXUS-DASHBOARD.html" class="hidden items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-brand sm:inline-flex hover:text-yellow-500">Inicio</a>
+    </div>
+</header>
     
 </body>
 </html>
